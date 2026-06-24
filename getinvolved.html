@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Get Involved | The Agada Initiative – Empowering Women & Youths</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7f2;
+      color: #1e2a2c;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --primary-green: #2c6e49;
+      --primary-green-light: #3c8d5e;
+      --gold-accent: #f4b942;
+      --gold-dark: #e0a32e;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary-green);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-green-light);
+      transform: translateY(-2px);
+    }
+    .btn-gold {
+      background: var(--gold-accent);
+      color: #2d2f36;
+    }
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: rgba(255,255,240,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(44,110,73,0.5);
+      color: var(--primary-green);
+    }
+    .btn-outline:hover {
+      background: var(--primary-green);
+      color: white;
+    }
+    .btn-white {
+      background: white;
+      color: var(--primary-green);
+    }
+    .btn-white:hover {
+      background: var(--gold-accent);
+      color: #1e2a2c;
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background-color: #128C7E;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid rgba(220, 220, 220, 0.5);
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-green), #165a37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--gold-accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-weight: 500;
+      color: #2c3e2f;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary-green);
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 42px;
+      left: -20px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      min-width: 240px;
+      padding: 12px 8px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.7);
+      z-index: 1200;
+    }
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #2c3e2f;
+      cursor: pointer;
+    }
+    .dropdown-menu a:hover {
+      background: rgba(44,110,73,0.12);
+    }
+    .donate-desktop {
+      background: var(--gold-accent);
+      padding: 8px 26px;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary-green);
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 340px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(28px);
+      z-index: 2000;
+      transition: right 0.3s;
+      padding: 28px 20px;
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .close-drawer { font-size: 1.8rem; cursor: pointer; }
+    .mobile-nav-list { list-style: none; }
+    .mobile-nav-list a { color: black !important; font-weight: 500; display: block; padding: 12px 0; text-decoration: none; }
+    .dropdown-toggle-mobile { display: flex; justify-content: space-between; padding: 12px 0; font-weight: 600; cursor: pointer; border-bottom: 1px solid rgba(0,0,0,0.08); color: black; }
+    .mobile-submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s; padding-left: 20px; }
+    .mobile-submenu.show { max-height: 500px; }
+    .mobile-submenu a { display: block; padding: 10px 0; text-decoration: none; color: black !important; cursor: pointer; }
+    .mobile-donate-btn { background: var(--gold-accent); text-align: center; border-radius: 60px; margin-top: 30px; padding: 14px; font-weight: 800; display: block; text-decoration: none; color: black !important; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.25); backdrop-filter: blur(4px); z-index: 1500; opacity: 0; visibility: hidden; }
+    .overlay.active { opacity: 1; visibility: visible; }
+    @media (max-width: 768px) { .nav-links { display: none; } .menu-toggle { display: block; } .navbar { padding: 14px 24px; } }
+
+    /* Hero Section - Photo with Green Overlay */
+    .hero-page {
+      position: relative;
+      min-height: 55vh;
+      display: flex;
+      align-items: center;
+      background: url('https://images.pexels.com/photos/6646863/pexels-photo-6646863.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+    }
+    .hero-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(44, 110, 73, 0.8);
+      z-index: 1;
+    }
+    .hero-page .container { position: relative; z-index: 2; }
+    .hero-text { max-width: 800px; color: white; }
+    .hero-text h1 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+    .hero-text p { font-size: 1.2rem; margin-bottom: 30px; }
+    @media (max-width: 768px) { .hero-text h1 { font-size: 2.2rem; } }
+
+    section { padding: 70px 0; }
+    .section-title { font-size: 2.3rem; font-weight: 700; color: var(--primary-green); text-align: center; margin-bottom: 20px; }
+    .section-sub { text-align: center; max-width: 800px; margin: 0 auto 48px; color: #3a5540; font-size: 1.1rem; }
+
+    /* Impact Stats */
+    .impact-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .impact-item {
+      flex: 1;
+      background: rgba(250, 252, 245, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 36px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .impact-item:hover { transform: translateY(-5px); border: 2px solid var(--primary-green); }
+    .impact-number { font-size: 3rem; font-weight: 800; color: var(--gold-accent); }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 35px;
+      margin: 40px 0;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      border: 2px solid var(--primary-green);
+      box-shadow: 0 25px 40px rgba(44,110,73,0.2);
+    }
+    .info-card i { font-size: 2.5rem; color: var(--gold-accent); margin-bottom: 20px; }
+    .info-card h3 { font-size: 1.5rem; color: var(--primary-green); margin-bottom: 16px; }
+
+    /* Forms */
+    .application-form {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 40px;
+      margin-top: 40px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(44,110,73,0.3);
+      background: rgba(255,255,250,0.9);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .form-group textarea { border-radius: 24px; resize: vertical; }
+
+    .bg-light-soft { background: rgba(235, 242, 230, 0.4); }
+    .flex-buttons { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 32px; }
+    .glass-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border-radius: 32px; padding: 48px; text-align: center; border: 1px solid rgba(255,255,255,0.5); }
+    .footer { background: #13262b; color: white; padding: 48px 0 24px; margin-top: 20px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+    .footer a { color: white; text-decoration: none; }
+    .social-icons a { font-size: 1.4rem; margin-right: 18px; display: inline-block; color: white; }
+
+    /* Hidden Pages */
+    .hidden-page {
+      display: none;
+      animation: fadeInUp 0.5s ease-out;
+    }
+    .hidden-page.active-page {
+      display: block;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Animations */
+    .scroll-reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.2,0.9,0.4,1.1); }
+    .scroll-reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .para-slide-up { opacity: 0; transform: translateY(35px); transition: all 0.7s ease-out; }
+    .para-slide-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/2348158865153?text=Hello%20Agada%20Initiative%2C%20I%27m%20interested%20in%20getting%20involved." class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<header class="site-header">
+  <div class="navbar">
+    <div class="logo"><h1>AGADA<span> Initiative</span></h1></div>
+    <div class="nav-links">
+      <a href="#">Home</a><a href="#">About Us</a><a href="#">Programmes</a><a href="#">Projects</a>
+      <div class="dropdown"><a href="#" class="active">Get Involved <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="#" data-page="volunteer">Volunteer</a>
+          <a href="#" data-page="partner">Partner With Us</a>
+          <a href="#" data-page="sponsor">Sponsor A Project</a>
+          <a href="#" data-page="mentor">Become A Mentor</a>
+          <a href="#" data-page="internship">Internship Opportunities</a>
+          <a href="#" data-page="advocate">Advocate For Change</a>
+        </div>
+      </div>
+      <a href="#">Contact</a><a href="#" class="donate-desktop" id="donateBtn">Donate</a>
+    </div>
+    <div class="menu-toggle" id="menuToggleBtn"><i class="fas fa-bars"></i></div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header"><div class="drawer-logo">AGADA</div><div class="close-drawer" id="closeDrawerBtn"><i class="fas fa-times"></i></div></div>
+  <ul class="mobile-nav-list">
+    <li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Programmes</a></li><li><a href="#">Projects</a></li>
+    <li class="dropdown-mobile"><div class="dropdown-toggle-mobile" data-target="involvedSub"><span>Get Involved</span> <i class="fas fa-chevron-down"></i></div>
+      <div class="mobile-submenu" id="involvedSub">
+        <a href="#" data-page="volunteer">Volunteer</a>
+        <a href="#" data-page="partner">Partner With Us</a>
+        <a href="#" data-page="sponsor">Sponsor A Project</a>
+        <a href="#" data-page="mentor">Become A Mentor</a>
+        <a href="#" data-page="internship">Internship Opportunities</a>
+        <a href="#" data-page="advocate">Advocate For Change</a>
+      </div>
+    </li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a href="#" class="mobile-donate-btn" id="mobileDonateBtn">Donate Now</a>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ==================== OVERVIEW PAGE (Default) ==================== -->
+<div id="overviewPage" class="hidden-page active-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/6646863/pexels-photo-6646863.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+    <div class="container"><div class="hero-text"><h1>Be The Change. Make An Impact.</h1><p>Creating lasting change requires collective action. At The Agada Initiative for Women and Youths, we believe that everyone has something valuable to contribute. Whether through volunteering, partnerships, sponsorships, mentorship, or advocacy, your involvement helps us empower women, inspire youths, and transform communities.</p><div class="flex-buttons" style="justify-content: flex-start;"><a href="#" class="btn btn-gold" data-page="volunteer"><i class="fas fa-hands-helping"></i> Volunteer With Us</a><a href="#" class="btn btn-white" data-page="partner"><i class="fas fa-handshake"></i> Become A Partner</a><a href="#" class="btn btn-outline" data-page="sponsor"><i class="fas fa-project-diagram"></i> Sponsor A Project</a></div></div></div>
+  </section>
+
+  <section class="bg-light-soft"><div class="container"><h2 class="section-title scroll-reveal-left">Why Get Involved?</h2><p class="section-sub para-slide-up">Your Contribution Creates Real Impact — every program, project, and life touched is made possible through supporters who believe in our mission.</p><div class="impact-stats"><div class="impact-item"><div class="impact-number">500+</div><div>Lives Impacted</div></div><div class="impact-item"><div class="impact-number">50+</div><div>Active Volunteers</div></div><div class="impact-item"><div class="impact-number">20+</div><div>Partner Organizations</div></div><div class="impact-item"><div class="impact-number">10+</div><div>Sponsored Projects</div></div></div></div></section>
+
+  <section><div class="container"><h2 class="section-title scroll-reveal-left">Ways To Get Involved</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-hands-helping"></i><h3>Volunteer With Us</h3><p>Give your time and share your skills. Volunteers are at the heart of our impact.</p><a href="#" class="btn btn-outline btn-small" data-page="volunteer">Learn More →</a></div><div class="info-card"><i class="fas fa-handshake"></i><h3>Partner With Us</h3><p>Strong partnerships create greater impact. Collaborate with us for sustainable change.</p><a href="#" class="btn btn-outline btn-small" data-page="partner">Learn More →</a></div><div class="info-card"><i class="fas fa-project-diagram"></i><h3>Sponsor A Project</h3><p>Help bring life-changing initiatives to communities in need.</p><a href="#" class="btn btn-outline btn-small" data-page="sponsor">Learn More →</a></div><div class="info-card"><i class="fas fa-chalkboard-user"></i><h3>Become A Mentor</h3><p>Share knowledge and inspire growth in young people and women.</p><a href="#" class="btn btn-outline btn-small" data-page="mentor">Learn More →</a></div><div class="info-card"><i class="fas fa-briefcase"></i><h3>Internship Opportunities</h3><p>Learn while making an impact. Gain hands-on experience.</p><a href="#" class="btn btn-outline btn-small" data-page="internship">Learn More →</a></div><div class="info-card"><i class="fas fa-bullhorn"></i><h3>Advocate For Change</h3><p>Help spread awareness and amplify our message.</p><a href="#" class="btn btn-outline btn-small" data-page="advocate">Learn More →</a></div></div></div></section>
+
+  <section class="bg-light-soft"><div class="container"><div class="glass-card"><h2>Join Our Community</h2><p>Together we can create lasting change. Every volunteer, mentor, donor, partner, sponsor, and advocate contributes to our mission of empowering women and inspiring youths.</p><div class="flex-buttons"><a href="#" class="btn btn-primary" data-page="volunteer">Volunteer Now</a><a href="#" class="btn btn-gold" data-page="partner">Partner With Us</a><a href="#" class="btn btn-outline" id="donateBtn2">Donate Today</a></div></div></div></section>
+</div>
+
+<!-- VOLUNTEER PAGE -->
+<div id="volunteerPage" class="hidden-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1600');"><div class="container"><div class="hero-text"><h1>Volunteer With Us</h1><p>Give Your Time. Share Your Skills. Volunteers are at the heart of our impact. Join us in empowering women and youths across communities.</p></div></div></section>
+  <section><div class="container"><h2 class="section-title">Volunteer Opportunities</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-users"></i><h3>Community Outreach</h3><p>Support community events and outreach programs</p></div><div class="info-card"><i class="fas fa-laptop-code"></i><h3>Digital Literacy Assistant</h3><p>Help facilitate digital skills training sessions</p></div><div class="info-card"><i class="fas fa-chalkboard-user"></i><h3>Mentorship Programs</h3><p>Guide and support program participants</p></div><div class="info-card"><i class="fas fa-camera"></i><h3>Media & Communications</h3><p>Capture stories and create content</p></div></div><div class="application-form"><h2 style="color:var(--primary-green); margin-bottom:20px;">Volunteer Application Form</h2><form action="https://formsubmit.co/theagadainitiative@gmail.com" method="POST"><input type="hidden" name="_subject" value="Volunteer Application"><div class="form-group"><input type="text" name="Full Name" placeholder="Full Name *" required></div><div class="form-group"><input type="email" name="Email" placeholder="Email Address *" required></div><div class="form-group"><input type="tel" name="Phone" placeholder="Phone Number"></div><div class="form-group"><select name="Interest Area"><option>Community Outreach</option><option>Digital Literacy Training</option><option>Mentorship</option><option>Media & Communications</option><option>Event Support</option></select></div><div class="form-group"><textarea name="Message" rows="3" placeholder="Why do you want to volunteer with us?"></textarea></div><button type="submit" class="btn btn-primary" style="width:100%">Submit Application <i class="fas fa-arrow-right"></i></button></form></div></div></section>
+</div>
+
+<!-- PARTNER PAGE -->
+<div id="partnerPage" class="hidden-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/8425482/pexels-photo-8425482.jpeg?auto=compress&cs=tinysrgb&w=1600');"><div class="container"><div class="hero-text"><h1>Partner With Us</h1><p>Strong partnerships create greater impact. Collaborate with us to drive sustainable development and empower communities.</p></div></div></section>
+  <section><div class="container"><h2 class="section-title">Partnership Opportunities</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-trophy"></i><h3>Program Sponsorship</h3><p>Support specific programs and initiatives</p></div><div class="info-card"><i class="fas fa-chalkboard"></i><h3>Joint Training Programs</h3><p>Collaborate on capacity building</p></div><div class="info-card"><i class="fas fa-city"></i><h3>Community Projects</h3><p>Co-create community development initiatives</p></div><div class="info-card"><i class="fas fa-newspaper"></i><h3>Media Partnerships</h3><p>Help amplify our message and impact</p></div></div><div class="application-form"><h2 style="color:var(--primary-green); margin-bottom:20px;">Partnership Inquiry Form</h2><form action="https://formsubmit.co/theagadainitiative@gmail.com" method="POST"><input type="hidden" name="_subject" value="Partnership Inquiry"><div class="form-group"><input type="text" name="Organization Name" placeholder="Organization Name *" required></div><div class="form-group"><input type="text" name="Contact Person" placeholder="Contact Person *" required></div><div class="form-group"><input type="email" name="Email" placeholder="Email Address *" required></div><div class="form-group"><textarea name="Message" rows="3" placeholder="Tell us about your organization and how you'd like to partner"></textarea></div><button type="submit" class="btn btn-primary" style="width:100%">Submit Partnership Inquiry</button></form></div></div></section>
+</div>
+
+<!-- SPONSOR PAGE -->
+<div id="sponsorPage" class="hidden-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/6646863/pexels-photo-6646863.jpeg?auto=compress&cs=tinysrgb&w=1600');"><div class="container"><div class="hero-text"><h1>Sponsor A Project</h1><p>Help bring life-changing initiatives to communities. Your sponsorship directly supports women empowerment, youth development, and educational programs.</p></div></div></section>
+  <section><div class="container"><h2 class="section-title">Projects Available for Sponsorship</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-female"></i><h3>Women Empowerment Program</h3><p>Support entrepreneurship training for 50 women</p></div><div class="info-card"><i class="fas fa-laptop-code"></i><h3>Digital Literacy Training</h3><p>Sponsor digital skills training for 100 youths</p></div><div class="info-card"><i class="fas fa-hand-holding-heart"></i><h3>Community Outreach</h3><p>Support vulnerable families in underserved communities</p></div></div><div class="application-form"><h2 style="color:var(--primary-green); margin-bottom:20px;">Sponsorship Interest Form</h2><form action="https://formsubmit.co/theagadainitiative@gmail.com" method="POST"><input type="hidden" name="_subject" value="Sponsorship Interest"><div class="form-group"><input type="text" name="Full Name" placeholder="Full Name *" required></div><div class="form-group"><input type="email" name="Email" placeholder="Email Address *" required></div><div class="form-group"><select name="Project Interest"><option>Women Empowerment Program</option><option>Digital Literacy Training</option><option>Community Outreach</option><option>Youth Development Program</option></select></div><button type="submit" class="btn btn-primary" style="width:100%">Express Interest</button></form></div></div></section>
+</div>
+
+<!-- MENTOR PAGE -->
+<div id="mentorPage" class="hidden-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=1600');"><div class="container"><div class="hero-text"><h1>Become A Mentor</h1><p>Share Knowledge. Inspire Growth. As a mentor, you can help participants navigate challenges, develop leadership skills, and achieve their goals.</p></div></div></section>
+  <section><div class="container"><h2 class="section-title">Mentorship Areas</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-briefcase"></i><h3>Career Guidance</h3><p>Help young people navigate career paths</p></div><div class="info-card"><i class="fas fa-chart-line"></i><h3>Entrepreneurship Mentorship</h3><p>Support aspiring business owners</p></div><div class="info-card"><i class="fas fa-crown"></i><h3>Leadership Coaching</h3><p>Develop future community leaders</p></div></div><div class="application-form"><h2 style="color:var(--primary-green); margin-bottom:20px;">Mentor Application</h2><form action="https://formsubmit.co/theagadainitiative@gmail.com" method="POST"><input type="hidden" name="_subject" value="Mentor Application"><div class="form-group"><input type="text" name="Full Name" placeholder="Full Name *" required></div><div class="form-group"><input type="email" name="Email" placeholder="Email Address *" required></div><div class="form-group"><input type="text" name="Profession" placeholder="Your Profession / Area of Expertise *" required></div><div class="form-group"><textarea name="Message" rows="3" placeholder="Why do you want to become a mentor?"></textarea></div><button type="submit" class="btn btn-primary" style="width:100%">Apply as Mentor</button></form></div></div></section>
+</div>
+
+<!-- INTERNSHIP PAGE -->
+<div id="internshipPage" class="hidden-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/8425482/pexels-photo-8425482.jpeg?auto=compress&cs=tinysrgb&w=1600');"><div class="container"><div class="hero-text"><h1>Internship Opportunities</h1><p>Learn While Making An Impact. Gain hands-on experience in the non-profit and development sector while supporting meaningful initiatives.</p></div></div></section>
+  <section><div class="container"><h2 class="section-title">Internship Areas</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-tasks"></i><h3>Program Management</h3><p>Support program coordination and implementation</p></div><div class="info-card"><i class="fas fa-city"></i><h3>Community Development</h3><p>Engage with communities and outreach activities</p></div><div class="info-card"><i class="fas fa-chart-simple"></i><h3>Digital Marketing</h3><p>Create content and manage social media</p></div></div><div class="application-form"><h2 style="color:var(--primary-green); margin-bottom:20px;">Internship Application</h2><form action="https://formsubmit.co/theagadainitiative@gmail.com" method="POST"><input type="hidden" name="_subject" value="Internship Application"><div class="form-group"><input type="text" name="Full Name" placeholder="Full Name *" required></div><div class="form-group"><input type="email" name="Email" placeholder="Email Address *" required></div><div class="form-group"><input type="text" name="University" placeholder="University / Institution *" required></div><div class="form-group"><select name="Internship Area"><option>Program Management</option><option>Community Development</option><option>Communications & Media</option><option>Digital Marketing</option></select></div><button type="submit" class="btn btn-primary" style="width:100%">Submit Application</button></form></div></div></section>
+</div>
+
+<!-- ADVOCATE PAGE -->
+<div id="advocatePage" class="hidden-page">
+  <section class="hero-page" style="background-image: url('https://images.pexels.com/photos/6646863/pexels-photo-6646863.jpeg?auto=compress&cs=tinysrgb&w=1600');"><div class="container"><div class="hero-text"><h1>Advocate For Change</h1><p>Help Spread Awareness. Amplify our message and help us reach more people who can benefit from our programs or support our mission.</p></div></div></section>
+  <section><div class="container"><h2 class="section-title">Ways To Advocate</h2><div class="cards-grid"><div class="info-card"><i class="fas fa-share-alt"></i><h3>Share Our Programs</h3><p>Spread the word about our initiatives</p></div><div class="info-card"><i class="fas fa-newspaper"></i><h3>Raise Awareness Online</h3><p>Use social media to amplify our message</p></div><div class="info-card"><i class="fas fa-chalkboard"></i><h3>Encourage Participation</h3><p>Invite others to volunteer or donate</p></div></div><div class="application-form"><h2 style="color:var(--primary-green); margin-bottom:20px;">Become An Advocate</h2><form action="https://formsubmit.co/theagadainitiative@gmail.com" method="POST"><input type="hidden" name="_subject" value="Advocate Signup"><div class="form-group"><input type="text" name="Full Name" placeholder="Full Name *" required></div><div class="form-group"><input type="email" name="Email" placeholder="Email Address *" required></div><div class="form-group"><textarea name="Message" rows="3" placeholder="How would you like to support as an advocate?"></textarea></div><button type="submit" class="btn btn-primary" style="width:100%">Join as Advocate</button></form></div></div></section>
+</div>
+
+<!-- FAQ & CTA Section (visible on all pages) -->
+<section class="bg-light-soft"><div class="container"><div class="glass-card"><h2 class="section-title">Frequently Asked Questions</h2><div style="text-align: left; max-width: 800px; margin: 0 auto;"><p><strong>🤝 Who can volunteer?</strong><br>Anyone passionate about community development and social impact can apply.</p><p style="margin-top: 16px;"><strong>📋 Do I need previous experience?</strong><br>Not necessarily. Many roles simply require commitment and enthusiasm.</p><p style="margin-top: 16px;"><strong>🏢 Can organizations partner with the NGO?</strong><br>Yes. We actively seek partnerships with organizations, institutions, and businesses.</p><p style="margin-top: 16px;"><strong>🎓 Are internship opportunities available?</strong><br>Yes. Internship opportunities are available throughout the year.</p><p style="margin-top: 16px;"><strong>💰 Can I support financially?</strong><br>Absolutely. Donations and sponsorships help us expand our programs.</p></div><div class="flex-buttons"><a href="#" class="btn btn-primary" data-page="volunteer">Volunteer Now</a><a href="#" class="btn btn-gold" data-page="partner">Partner With Us</a><a href="#" class="btn btn-outline" id="donateBtn3">Donate Today</a></div></div></div></section>
+
+<footer class="footer"><div class="container footer-grid"><div><h3>The Agada Initiative</h3><p>Empowering Women. Inspiring Youths. Transforming Communities.</p><p><i class="fas fa-phone"></i> 08158865153</p><p><i class="fab fa-whatsapp"></i> 08158865153</p><p><i class="fas fa-envelope"></i> theagadainitiative@gmail.com</p></div><div><h4>Quick Links</h4><p><a href="#">Home</a></p><p><a href="#">About Us</a></p><p><a href="#">Programmes</a></p><p><a href="#">Projects</a></p></div><div><h4>Follow Us</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a> <a href="#"><i class="fab fa-instagram"></i></a> <a href="#"><i class="fab fa-linkedin"></i></a> <a href="#"><i class="fab fa-tiktok"></i></a></div></div></div><div class="copyright" style="text-align:center; margin-top:30px;">© 2026 The Agada Initiative for Women and Youths. All Rights Reserved.</div></footer>
+
+<script>
+  // Mobile drawer
+  const menuToggle = document.getElementById('menuToggleBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  const overlayDiv = document.getElementById('overlay');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  function openDrawer() { drawer.classList.add('open'); overlayDiv.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeDrawerFunc() { drawer.classList.remove('open'); overlayDiv.classList.remove('active'); document.body.style.overflow = ''; }
+  menuToggle?.addEventListener('click', openDrawer);
+  closeDrawerBtn?.addEventListener('click', closeDrawerFunc);
+  overlayDiv?.addEventListener('click', closeDrawerFunc);
+  document.querySelectorAll('#mobileDrawer a').forEach(link => link.addEventListener('click', closeDrawerFunc));
+
+  document.querySelectorAll('.dropdown-toggle-mobile').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const targetId = toggle.getAttribute('data-target');
+      const sub = document.getElementById(targetId);
+      if(sub) { sub.classList.toggle('show'); const icon = toggle.querySelector('i'); if(icon) icon.style.transform = sub.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)'; }
+    });
+  });
+
+  // Page navigation between hidden pages
+  const overviewPage = document.getElementById('overviewPage');
+  const volunteerPage = document.getElementById('volunteerPage');
+  const partnerPage = document.getElementById('partnerPage');
+  const sponsorPage = document.getElementById('sponsorPage');
+  const mentorPage = document.getElementById('mentorPage');
+  const internshipPage = document.getElementById('internshipPage');
+  const advocatePage = document.getElementById('advocatePage');
+  
+  function showPage(pageId) {
+    overviewPage.classList.remove('active-page');
+    volunteerPage.classList.remove('active-page');
+    partnerPage.classList.remove('active-page');
+    sponsorPage.classList.remove('active-page');
+    mentorPage.classList.remove('active-page');
+    internshipPage.classList.remove('active-page');
+    advocatePage.classList.remove('active-page');
+    if(pageId === 'overview') overviewPage.classList.add('active-page');
+    else if(pageId === 'volunteer') volunteerPage.classList.add('active-page');
+    else if(pageId === 'partner') partnerPage.classList.add('active-page');
+    else if(pageId === 'sponsor') sponsorPage.classList.add('active-page');
+    else if(pageId === 'mentor') mentorPage.classList.add('active-page');
+    else if(pageId === 'internship') internshipPage.classList.add('active-page');
+    else if(pageId === 'advocate') advocatePage.classList.add('active-page');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  
+  // Desktop dropdown links
+  document.querySelectorAll('.dropdown-menu a[data-page]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = link.getAttribute('data-page');
+      showPage(page);
+      closeDrawerFunc();
+    });
+  });
+  
+  // Mobile submenu links
+  document.querySelectorAll('#involvedSub a[data-page]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = link.getAttribute('data-page');
+      showPage(page);
+      closeDrawerFunc();
+    });
+  });
+  
+  // Cards buttons
+  document.querySelectorAll('.info-card a[data-page]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const page = btn.getAttribute('data-page');
+      showPage(page);
+    });
+  });
+
+  // Count Up Animation
+  function startCountUp() {
+    document.querySelectorAll('.count-up').forEach(el => {
+      const target = parseInt(el.getAttribute('data-target'));
+      let current = 0;
+      const increment = target / 60;
+      const update = () => {
+        current += increment;
+        if(current < target) { el.innerText = Math.ceil(current); requestAnimationFrame(update); }
+        else { el.innerText = target; }
+      };
+      update();
+    });
+  }
+  const impactObserver = new IntersectionObserver((entries) => {
+    if(entries[0].isIntersecting) { startCountUp(); impactObserver.disconnect(); }
+  }, { threshold: 0.3 });
+  const impactSection = document.querySelector('.impact-stats');
+  if(impactSection) impactObserver.observe(impactSection);
+
+  // Scroll animations
+  const animated = document.querySelectorAll('.scroll-reveal-left, .para-slide-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  animated.forEach(el => observer.observe(el));
+
+  // Donate buttons
+  document.querySelectorAll('#donateBtn, #mobileDonateBtn, #donateBtn2, #donateBtn3').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("💚 Thank you for your generosity! Please contact theagadainitiative@gmail.com or WhatsApp 08158865153 to complete your donation.");
+    });
+  });
+</script>
+</body>
+</html>
